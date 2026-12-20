@@ -15,7 +15,7 @@ export const collections: Collection[] = [
     slug: 'toys',
     name: 'Toys',
     tagline: 'Wiggle, flex, spin',
-    blurb: 'Articulated dragons, flexi critters, fidgets and name keychains that move straight off the printer.',
+    blurb: 'Gutenbuddies, articulated dragons, flexi critters, fidgets and name keychains that move straight off the printer.',
     seo: '3D printed toys, fidgets and articulated animals',
     image: '/images/dragon.svg',
     color: '#7b5cd6',

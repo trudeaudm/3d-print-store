@@ -20,6 +20,14 @@ const items = productsIn(collection.slug).sort((a, b) => Number(!!b.featured) - 
     <img class="art" src={collection.image} alt="" width="300" height="300" />
   </section>
   <section class="section" style="padding-top:40px">
-    <div class="wrap"><ShopGrid items={items} current={collection.slug} /></div>
+    <div class="wrap">
+      {collection.slug === 'toys' && (
+        <a class="path" href="/gutenbuddies/" style="display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:28px;text-decoration:none;color:inherit;background:#fff3d6;border-color:#f3e0b5" data-reveal>
+          <div><b style="font-family:var(--display);font-size:1.2rem">Meet the Gutenbuddies</b><br /><span class="muted">Our own original creatures, only at Printsmith.</span></div>
+          <span class="link-arrow">See all</span>
+        </a>
+      )}
+      <ShopGrid items={items} current={collection.slug} />
+    </div>
   </section>
 </Base>

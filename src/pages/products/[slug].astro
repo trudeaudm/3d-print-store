@@ -73,6 +73,7 @@ const schema = [
             <div><b>Free shipping</b>Over {formatCents(site.freeShippingOverCents)}</div>
           </div>
           <dl class="specs">
+            {p.gutenbuddy && <><dt>Personality</dt><dd>{p.gutenbuddy.personality}</dd><dt>Collection</dt><dd><a href="/gutenbuddies/">Gutenbuddies No. {p.gutenbuddy.number}</a></dd></>}
             <dt>Material</dt><dd>{p.material}</dd>
             <dt>Size</dt><dd>{p.size}</dd>
             <dt>Made</dt><dd>Printed to order in St. Johnsbury, VT</dd>

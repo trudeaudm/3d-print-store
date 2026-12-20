@@ -362,3 +362,26 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
 }
 .page-hero.colored .crumbs { color: rgba(255,255,255,0.85); }
 .footer-tagline { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--amber-2); }
+
+/* Gutenbuddies */
+.badge.buddy { background: #7b5cd6; color: #fff; }
+.buddy-hero { position: relative; overflow: hidden; text-align: center; padding: clamp(56px, 8vw, 96px) 0 0; background: linear-gradient(180deg, #fff3d6, var(--paper)); }
+.buddy-hero h1 em { font-style: normal; color: #7b5cd6; }
+.buddy-hero .lead { margin: 0 auto; }
+.buddy-parade { display: flex; justify-content: center; gap: clamp(4px, 2vw, 20px); margin-top: 36px; }
+.buddy-parade img { width: clamp(64px, 15vw, 160px); border-radius: 28px; animation: hop 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.18s); box-shadow: var(--shadow-sm); }
+@keyframes hop { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-16px) rotate(-3deg); } }
+.buddy-list { display: grid; gap: 24px; }
+.buddy { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--t); border-radius: 28px; padding: clamp(16px, 3vw, 28px); }
+.buddy:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 340px); }
+.buddy:nth-child(even) .buddy-img { order: 2; }
+.buddy-img { display: block; border-radius: 22px; overflow: hidden; }
+.buddy-img img { transition: transform 0.5s var(--ease); }
+.buddy:hover .buddy-img img { transform: scale(1.05) rotate(-2deg); }
+.buddy-num { font-family: var(--display); font-weight: 700; color: #7b5cd6; }
+.buddy h2 { margin: 4px 0 6px; }
+.buddy-pers { font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.buddy-foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 8px; }
+.buddy-foot .price { font-size: 1.4rem; }
+@media (max-width: 760px) { .buddy, .buddy:nth-child(even) { grid-template-columns: 1fr; } .buddy:nth-child(even) .buddy-img { order: 0; } }
+.buddy-band { background: #fff3d6; }

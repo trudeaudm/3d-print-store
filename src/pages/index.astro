@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import PrinterArt from '../components/PrinterArt.astro';
-import { products } from '../data/products.ts';
+import { products, gutenbuddies } from '../data/products.ts';
 import { collections } from '../data/collections.ts';
 import { pricing } from '../data/pricing.ts';
 import { formatCents } from '../lib/quote.ts';
 import { site } from '../site.ts';
 const featured = products.filter((p) => p.featured).slice(0, 4);
+const buddies = gutenbuddies();
 const marquee = ['Instant online quotes', 'PLA, PETG, ASA and TPU', 'Multi-color prints', '3D design from your idea', `Free pickup in ${site.address.locality}`, 'Shipping across New England'];
 ---
 <Base title={site.name} description={`Custom 3D printing in ${site.address.locality}, Vermont. Upload a file for an instant price, have us design a part from your idea, or shop 3D printed toys, games and household gadgets. Local pickup or shipping.`}>
@@ -64,7 +65,21 @@ const marquee = ['Instant online quotes', 'PLA, PETG, ASA and TPU', 'Multi-color
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section buddy-band">
+    <div class="wrap split">
+      <div data-reveal>
+        <span class="kicker">New and only here</span>
+        <h2>Meet the Gutenbuddies</h2>
+        <p class="lead">Our own line of little printed creatures, from Inky the octo-blob to Nozzle the baby dragon. Each one has moving parts and a personality to match.</p>
+        <a class="btn" href="/gutenbuddies/">Meet all {buddies.length}</a>
+      </div>
+      <div class="buddy-parade" data-reveal style="--d:120ms;flex-wrap:wrap;margin:0" aria-hidden="true">
+        {buddies.map((b, i) => <img src={b.image} alt="" width="160" height="160" style={`--i:${i};width:clamp(72px,11vw,120px)`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" >
     <div class="wrap">
       <div class="section-head" data-reveal>
         <div>

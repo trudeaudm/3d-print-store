@@ -19,9 +19,81 @@ export interface Product {
   personalization?: { label: string; maxLength: number };
   image: string;
   featured?: boolean;
+  // Our own original characters. `number` is their place in the collection.
+  gutenbuddy?: { number: number; personality: string; trait: string };
 }
 
 export const products: Product[] = [
+  {
+    id: 'buddy-inky',
+    slug: 'gutenbuddy-inky',
+    name: 'Inky the octo-blob',
+    collection: 'toys',
+    priceCents: 1400,
+    summary: 'A round little octopus with wiggly jointed arms who leaves ink spots everywhere.',
+    description: "Inky has never met a puddle, a pen or a printer cartridge that didn't need investigating. The wiggly arms move on print-in-place joints.",
+    colors: ['Purple', 'Ocean blue', 'Color-shift galaxy', 'Two-tone black and white'],
+    material: 'PLA',
+    size: 'About 80 mm tall',
+    image: '/images/buddy-inky.svg',
+    gutenbuddy: { number: 1, personality: 'Curious and messy', trait: 'A round little octopus with wiggly jointed arms who leaves ink spots everywhere.' },
+  },
+  {
+    id: 'buddy-spool',
+    slug: 'gutenbuddy-spool',
+    name: 'Spool the snail',
+    collection: 'toys',
+    priceCents: 1400,
+    summary: 'A slow and steady snail whose filament-spool shell really spins.',
+    description: 'Spool is never in a hurry and always has good advice. Give the shell a flick and watch it spin.',
+    colors: ['Teal and orange', 'Green and gold', 'Lavender and pink'],
+    material: 'PLA',
+    size: 'About 80 mm tall',
+    image: '/images/buddy-spool.svg',
+    gutenbuddy: { number: 2, personality: 'Calm and wise', trait: 'A slow and steady snail whose filament-spool shell really spins.' },
+  },
+  {
+    id: 'buddy-benchley',
+    slug: 'gutenbuddy-benchley',
+    name: 'Benchley the tugboat turtle',
+    collection: 'toys',
+    priceCents: 1400,
+    summary: 'A turtle with a little tugboat for a shell who is sure he is a sea captain.',
+    description: 'Benchley steers every desk, shelf and bathtub he lands on. A friendly salute to the test boat every 3D printer owner knows.',
+    colors: ['Classic red and white', 'Navy and white', 'Sunny yellow'],
+    material: 'PLA',
+    size: 'About 80 mm tall',
+    image: '/images/buddy-benchley.svg',
+    gutenbuddy: { number: 3, personality: 'Brave and bossy', trait: 'A turtle with a little tugboat for a shell who is sure he is a sea captain.' },
+  },
+  {
+    id: 'buddy-layla',
+    slug: 'gutenbuddy-layla',
+    name: 'Layla the layer-pillar',
+    collection: 'toys',
+    priceCents: 1400,
+    summary: 'A bendy caterpillar made of stacked rings that flex like a fidget toy.',
+    description: 'Layla is made of layers, just like every 3D print, and she never stops talking about it. Her rings bend and click.',
+    colors: ['Rainbow', 'Pastel rainbow', 'Glow in the dark'],
+    material: 'PLA',
+    size: 'About 80 mm tall',
+    image: '/images/buddy-layla.svg',
+    gutenbuddy: { number: 4, personality: 'Bouncy and chatty', trait: 'A bendy caterpillar made of stacked rings that flex like a fidget toy.' },
+  },
+  {
+    id: 'buddy-nozzle',
+    slug: 'gutenbuddy-nozzle',
+    name: 'Nozzle the baby dragon',
+    collection: 'toys',
+    priceCents: 1400,
+    summary: 'A stubby dragon with a cone-shaped snout who sneezes hot plastic instead of fire.',
+    description: 'Nozzle is still learning to fly and still learning not to sneeze on things. The tail and wings are jointed.',
+    colors: ['Ember orange', 'Forest green', 'Silk gold', 'Ice blue'],
+    material: 'PLA',
+    size: 'About 80 mm tall',
+    image: '/images/buddy-nozzle.svg',
+    gutenbuddy: { number: 5, personality: 'Clumsy and lovable', trait: 'A stubby dragon with a cone-shaped snout who sneezes hot plastic instead of fire.' },
+  },
   {
     id: 'name-keychain',
     slug: 'custom-name-keychain',
@@ -217,6 +289,7 @@ export const products: Product[] = [
   },
 ];
 
+export const gutenbuddies = () => products.filter((p) => p.gutenbuddy).sort((a, b) => a.gutenbuddy!.number - b.gutenbuddy!.number);
 export const productBySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const productById = (id: string) => products.find((p) => p.id === id);
 export const productsIn = (collection: string) => products.filter((p) => p.collection === collection);

@@ -7,7 +7,7 @@ const { product: p, delay = 0 } = Astro.props;
 const cat = collectionBySlug(p.collection);
 ---
 <a class="card" href={`/products/${p.slug}/`} data-reveal style={`--d:${delay}ms`} data-price={p.priceCents} data-featured={p.featured ? 1 : 0}>
-  {p.personalization ? <span class="badge">Personalize it</span> : p.featured && <span class="badge hot">Popular</span>}
+  {p.gutenbuddy ? <span class="badge buddy">Gutenbuddy #{p.gutenbuddy.number}</span> : p.personalization ? <span class="badge">Personalize it</span> : p.featured && <span class="badge hot">Popular</span>}
   <div class="card-img"><img src={p.image} alt={p.name} loading="lazy" width="400" height="400" /></div>
   <div class="card-body">
     {cat && <span class="card-cat">{cat.name}</span>}

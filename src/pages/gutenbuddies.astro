@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { gutenbuddies } from '../data/products.ts';
+import { formatCents } from '../lib/quote.ts';
+import { site } from '../site.ts';
+const buddies = gutenbuddies();
+const tints = ['#efe6ff', '#dcf4ee', '#dcecfb', '#fff0d9', '#ffe3d8'];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Gutenbuddies',
+  itemListElement: buddies.map((b, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/products/${b.slug}/`, site.url).href, name: b.name })),
+}];
+---
+<Base title="Gutenbuddies: original 3D printed creatures" description="Meet the Gutenbuddies, Printsmith's own line of original 3D printed creatures: Inky, Spool, Benchley, Layla and Nozzle. Printed in one piece in St. Johnsbury, Vermont." image={buddies[0].image} schema={schema}>
+  <section class="buddy-hero">
+    <div class="wrap">
+      <span class="kicker" data-reveal>Only at {site.name}</span>
+      <h1 data-reveal style="--d:80ms">Meet the <em>Gutenbuddies</em></h1>
+      <p class="lead" data-reveal style="--d:160ms">Our own little creatures, designed in Vermont and printed in one piece. Chunky bodies, big eyes, moving parts, and a tiny "G" on every one.</p>
+      <div class="buddy-parade" aria-hidden="true">
+        {buddies.map((b, i) => <img src={b.image} alt="" width="160" height="160" style={`--i:${i}`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap buddy-list">
+      {buddies.map((b, i) => (
+        <article class="buddy" data-reveal style={`--t:${tints.at(i % tints.length)}`}>
+          <a class="buddy-img" href={`/products/${b.slug}/`}><img src={b.image} alt={b.name} loading="lazy" width="400" height="400" /></a>
+          <div class="buddy-body">
+            <span class="buddy-num">No. {b.gutenbuddy!.number}</span>
+            <h2>{b.name}</h2>
+            <p class="buddy-pers">{b.gutenbuddy!.personality}</p>
+            <p>{b.description}</p>
+            <div class="buddy-foot">
+              <span class="price">{formatCents(b.priceCents)}</span>
+              <a class="btn" href={`/products/${b.slug}/`}>Adopt {b.name.split(' ')[0]}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <h2>More buddies are on the way</h2>
+        <p>Have an idea for the next Gutenbuddy, or want one in your team's colors? Tell us.</p>
+        <a class="btn" href="/3d-design-service/#request">Suggest a buddy</a>
+      </div>
+    </div>
+  </section>
+</Base>
