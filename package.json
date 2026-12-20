@@ -6,19 +6,21 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler pages dev dist",
-    "check": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json",
+    "start": "node dist/server/entry.mjs",
+    "check": "tsc --noEmit -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/*.test.ts"
   },
   "dependencies": {
+    "@astrojs/node": "^11.2.1",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.2",
     "fflate": "^0.8.4"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^22.20.8",
-    "typescript": "^7.1.2",
-    "wrangler": "^4.176.0"
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.6"
   }
 }

@@ -1,20 +1,17 @@
-// Helpers shared by the Cloudflare Pages Functions in /functions.
-
-// The part of Cloudflare's R2 bucket API these functions use.
-export interface Bucket {
-  put(
-    key: string,
-    value: ReadableStream | ArrayBuffer | ArrayBufferView | string,
-    options?: { httpMetadata?: { contentType?: string }; customMetadata?: Record<string, string> },
-  ): Promise<unknown>;
-}
+// Helpers shared by the API routes in src/pages/api.
 
 export interface Env {
   STRIPE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   SHOP_EMAIL?: string;
-  UPLOADS?: Bucket;
 }
+
+// Settings come from environment variables, set in the Render dashboard.
+export const env = (): Env => ({
+  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
+  RESEND_API_KEY: process.env.RESEND_API_KEY,
+  SHOP_EMAIL: process.env.SHOP_EMAIL,
+});
 
 export const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });

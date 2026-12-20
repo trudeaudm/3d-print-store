@@ -1,12 +1,18 @@
 // POST /api/quote-checkout: prices an uploaded STL/3MF on the server with the
-// same code the browser used, stores the file, and starts Stripe Checkout.
-import { parseModel, measure, priceQuote, ModelError } from '../../src/lib/quote.ts';
-import { materials, strengths, pricing } from '../../src/data/pricing.ts';
-import { site } from '../../src/site.ts';
-import { createCheckoutSession, shippingOptions, clean, handle, json, notify, HttpError, type Env } from '../../src/lib/server.ts';
+// same code the browser used, saves the file, and starts Stripe Checkout.
+import { parseModel, measure, priceQuote, ModelError } from '../../lib/quote.ts';
+import { materials, strengths, pricing } from '../../data/pricing.ts';
+import { site } from '../../site.ts';
+import { createCheckoutSession, shippingOptions, clean, handle, json, notify, HttpError, env as getEnv } from '../../lib/server.ts';
+import type { APIRoute } from 'astro';
+import { saveFile } from '../../lib/storage.ts';
 
-export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
+export const prerender = false;
+
+export const POST: APIRoute = ({ request }) =>
   handle(async () => {
+    const env = getEnv();
+    if (!env.STRIPE_SECRET_KEY) throw new HttpError(503, 'Online checkout is not set up yet. Please email us your file.');
     const form = await request.formData().catch(() => null);
     const file = form?.get('file');
     if (!form || !(file instanceof File)) throw new HttpError(400, 'Please upload a file first.');
@@ -31,13 +37,10 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
     }
     if (!quote.fits) throw new HttpError(400, 'This part is too big to print in one piece. Please use the idea form.');
 
-    if (!env.UPLOADS) throw new HttpError(503, 'File uploads are not set up yet. Please email us your file.');
     const id = crypto.randomUUID();
     const safeName = file.name.replace(/[^\w.-]+/g, '_').slice(-80);
     const key = `quotes/${new Date().toISOString().slice(0, 10)}/${id}/${safeName}`;
-    await env.UPLOADS.put(key, bytes, {
-      customMetadata: { material: material.id, strength: strength.id, color, quantity: String(quantity), notes },
-    });
+    await saveFile(key, bytes, { material: material.id, strength: strength.id, color, quantity: String(quantity), notes });
 
     const { x, y, z } = stats.sizeMm;
     const size = `${x.toFixed(0)}x${y.toFixed(0)}x${z.toFixed(0)} mm`;

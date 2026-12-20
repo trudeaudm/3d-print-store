@@ -1,5 +1,5 @@
 // Reads STL and 3MF models and prices a custom print. Runs unchanged in the
-// browser (instant quote) and in the Cloudflare function (the price charged),
+// browser (instant quote) and on the server (the price charged),
 // so both always agree.
 import { unzipSync, strFromU8 } from 'fflate';
 import { materials, strengths, pricing } from '../data/pricing.ts';

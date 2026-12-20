@@ -1,13 +1,18 @@
 // POST /api/request: the "describe your idea" form. Saves the request and any
 // attachments to storage and emails the shop if email is set up.
-import { clean, handle, json, notify, HttpError, type Env } from '../../src/lib/server.ts';
-import { design } from '../../src/data/pricing.ts';
+import { clean, handle, json, notify, HttpError, env as getEnv } from '../../lib/server.ts';
+import type { APIRoute } from 'astro';
+import { saveFile } from '../../lib/storage.ts';
+import { design } from '../../data/pricing.ts';
 
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
-export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
+export const prerender = false;
+
+export const POST: APIRoute = ({ request }) =>
   handle(async () => {
+    const env = getEnv();
     const form = await request.formData().catch(() => null);
     if (!form) throw new HttpError(400, 'The form could not be read.');
     // Hidden field that people never see; bots tend to fill it in.
@@ -32,13 +37,12 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
     if (files.length > MAX_FILES) throw new HttpError(400, `Please attach up to ${MAX_FILES} files.`);
     if (files.some((f) => f.size > MAX_FILE_BYTES)) throw new HttpError(413, 'Each file must be under 25 MB.');
 
-    if (!env.UPLOADS) throw new HttpError(503, 'The request form is not set up yet. Please email us instead.');
     const id = crypto.randomUUID();
     const base = `requests/${new Date().toISOString().slice(0, 10)}/${id}`;
     const saved: string[] = [];
     for (const f of files) {
       const key = `${base}/${f.name.replace(/[^\w.-]+/g, '_').slice(-80)}`;
-      await env.UPLOADS.put(key, f.stream(), { httpMetadata: { contentType: f.type || 'application/octet-stream' } });
+      await saveFile(key, new Uint8Array(await f.arrayBuffer()));
       saved.push(key);
     }
     const record = {
@@ -54,9 +58,7 @@ export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
       description,
       files: saved,
     };
-    await env.UPLOADS.put(`${base}/request.json`, JSON.stringify(record, null, 2), {
-      httpMetadata: { contentType: 'application/json' },
-    });
+    await saveFile(`${base}/request.json`, JSON.stringify(record, null, 2));
     await notify(
       env,
       `New request (${service.label}) from ${name}`,

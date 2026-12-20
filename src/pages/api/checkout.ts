@@ -1,13 +1,17 @@
 // POST /api/checkout: turns the cart into a Stripe Checkout session.
 // Prices come from the product list, never from the browser.
-import { productById } from '../../src/data/products.ts';
-import { site } from '../../src/site.ts';
-import { createCheckoutSession, shippingOptions, clean, handle, json, HttpError, type Env } from '../../src/lib/server.ts';
+import { productById } from '../../data/products.ts';
+import { site } from '../../site.ts';
+import { createCheckoutSession, shippingOptions, clean, handle, json, HttpError, env as getEnv } from '../../lib/server.ts';
+import type { APIRoute } from 'astro';
 
 interface Line { id?: unknown; color?: unknown; text?: unknown; qty?: unknown }
 
-export const onRequestPost: PagesFunction<Env> = ({ request, env }) =>
+export const prerender = false;
+
+export const POST: APIRoute = ({ request }) =>
   handle(async () => {
+    const env = getEnv();
     const body = (await request.json().catch(() => null)) as { lines?: Line[] } | null;
     const lines = Array.isArray(body?.lines) ? body!.lines.slice(0, 50) : [];
     if (!lines.length) throw new HttpError(400, 'Your cart is empty.');

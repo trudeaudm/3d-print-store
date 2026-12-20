@@ -1,0 +1,27 @@
+# Render Blueprint: in the Render dashboard choose New > Blueprint and pick
+# this repository. Secrets marked sync: false are entered in the dashboard.
+services:
+  - type: web
+    name: printsmith
+    runtime: node
+    plan: 0.5c-512mb # $7/month: always on, and needed for the disk below
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: SHOP_EMAIL
+        value: orders@printsmith.tech
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+    disk:
+      name: uploads
+      mountPath: /var/data
+      sizeGB: 1
