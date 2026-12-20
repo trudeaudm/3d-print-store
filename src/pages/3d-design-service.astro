@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { design } from '../data/pricing.ts';
+import { formatCents } from '../lib/quote.ts';
+import { site } from '../site.ts';
+
+const faqs = [
+  { q: 'What do you need from me?', a: 'A description of what the part does, and either measurements, a sketch, photos with a ruler for scale, or the broken original. If you are nearby you can drop the original off in St. Johnsbury.' },
+  { q: 'Can I get just the file?', a: 'Yes. Choose "Design the 3D file only" and we send print-ready STL and 3MF files, plus a STEP file for fitted parts so it can be edited later.' },
+  { q: 'Who owns the design?', a: 'You do. Once paid, the file is yours to print, change or sell. We keep a copy only so you can reorder, and delete it if you ask.' },
+  { q: 'What if it doesn\'t fit?', a: 'For fitted parts we can print a quick test piece first. If the final part is off because of our measurements, we fix and reprint it at no charge.' },
+  { q: 'How long does design take?', a: 'Simple parts usually take 1 to 2 business days. Fitted and complex parts depend on how many check-ins are needed; we give a date with the quote.' },
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    serviceType: '3D modeling and design for 3D printing',
+    name: '3D design service',
+    provider: { '@type': 'Store', name: site.name, url: site.url },
+    areaServed: site.serviceArea.map((name) => ({ '@type': 'State', name })),
+    description: 'Custom 3D models designed from an idea, photos or measurements, printed in St. Johnsbury, Vermont or delivered as print-ready files.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title="3D design service: we make the file and print it" description="No 3D file? Printsmith designs it from your idea, sketch, photos or measurements, then prints it in St. Johnsbury, VT or sends you the file. Replacement parts, mounts, prototypes and gifts." schema={schema}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="muted" style="font-weight:600;margin:0 0 8px">3D design service</p>
+        <h1>Bring an idea or a few measurements. We'll make the file and print it.</h1>
+        <p class="lead">Broken part, missing piece, a gadget you wish existed? We design it in CAD from your description, photos or the original, show you a preview, then print it or hand you the file.</p>
+        <div class="hero-actions">
+          <a class="btn amber" href="#request">Start a design request</a>
+          <a class="btn alt" href="#pricing">See pricing</a>
+        </div>
+        <ul class="badges">
+          <li>Preview before anything prints</li>
+          <li>You own the file</li>
+          <li>Design-only option</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="/images/design.svg" alt="A caliper measuring a broken knob beside its 3D model on screen and the finished printed part" width="520" height="420" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Tell us the idea</h3><p>Describe it, add measurements or photos, or drop off the original.</p></li>
+        <li><h3>Get a quote</h3><p>Design time and printing are priced separately, within one business day.</p></li>
+        <li><h3>Approve a preview</h3><p>We send renders of the model. Changes are part of the price.</p></li>
+        <li><h3>Print or download</h3><p>We print, check and ship it, or send you the files.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <h2>Design pricing</h2>
+      <p class="lead">Design is billed at {formatCents(design.hourlyCents)} an hour, with these typical starting prices. Printing is priced the same as any custom print.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+        {design.tiers.map((t) => (
+          <div class="path">
+            <h3>{t.name}</h3>
+            <p class="total" style="font-size:1.5rem">{t.fromCents ? `From ${formatCents(t.fromCents)}` : 'Quoted per job'}</p>
+            <p>{t.detail}</p>
+            <p class="small muted" style="margin-bottom:0">Examples: {t.examples}</p>
+          </div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top:16px">Starting prices are estimates; every job gets a firm quote before work begins.</p>
+    </div>
+  </section>
+
+  <section class="section" id="request">
+    <div class="wrap" style="max-width:820px">
+      <RequestForm heading="Start a design request" />
+    </div>
+  </section>
+
+  <section class="section faq">
+    <div class="wrap" style="max-width:820px">
+      <h2>Questions</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+</Base>

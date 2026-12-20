@@ -1,0 +1,46 @@
+---
+// Request form for custom work that can't be priced instantly: design from an
+// idea or measurements, design-only file creation, or printing other file types.
+import { design } from '../data/pricing.ts';
+interface Props { service?: string; heading?: string; intro?: string }
+const {
+  service = 'design-print',
+  heading = 'Tell us what you need',
+  intro = "We'll reply within one business day with a quote. Nothing is charged until you approve it.",
+} = Astro.props;
+---
+<h2>{heading}</h2>
+<p class="muted">{intro}</p>
+<form class="panel" data-idea-form novalidate>
+  <fieldset class="seg">
+    <legend><b>What can we do for you?</b></legend>
+    {design.services.map((s) => (
+      <label><input type="radio" name="service" value={s.id} checked={s.id === service} /><span>{s.label}</span></label>
+    ))}
+  </fieldset>
+  <div class="form-grid">
+    <div class="field"><label for="i-name">Name</label><input id="i-name" name="name" type="text" required maxlength="100" autocomplete="name" /></div>
+    <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
+    <div class="field full"><label for="i-desc">Describe the part or idea</label><textarea id="i-desc" name="description" required maxlength="4000" placeholder="What it is, what it attaches to or holds, how strong it needs to be, color, and anything else that matters"></textarea></div>
+    <fieldset class="field full" style="border:0;padding:0;margin:0 0 16px">
+      <legend>Approximate size (optional)</legend>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,0.8fr);gap:10px">
+        <input name="width" type="number" min="0" step="any" placeholder="Width" aria-label="Width" />
+        <input name="depth" type="number" min="0" step="any" placeholder="Depth" aria-label="Depth" />
+        <input name="height" type="number" min="0" step="any" placeholder="Height" aria-label="Height" />
+        <select name="units" aria-label="Units"><option value="mm">mm</option><option value="in">inches</option><option value="cm">cm</option></select>
+      </div>
+    </fieldset>
+    <div class="field"><label for="i-qty">How many?</label><input id="i-qty" name="quantity" type="number" min="1" value="1" /></div>
+    <div class="field"><label for="i-date">Needed by (optional)</label><input id="i-date" name="deadline" type="date" /></div>
+    <div class="field full"><label for="i-town">Town (optional)</label><input id="i-town" name="town" type="text" maxlength="100" placeholder="Helps us plan pickup or shipping" /></div>
+    <div class="field full"><label for="i-files">Photos, sketches or files (optional, up to 5)</label><input id="i-files" name="files" type="file" multiple accept="image/*,.pdf,.stl,.3mf,.step,.stp,.obj,.f3d,.dxf,.svg" />
+      <span class="small muted">Tip: photograph the part next to a ruler or coin, from the front, side and top.</span></div>
+    <div class="field full" style="display:none" aria-hidden="true"><label for="i-website">Website</label><input id="i-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+  </div>
+  <button class="btn" type="submit">Send my request</button>
+  <p class="alert" data-idea-status hidden></p>
+</form>
+<script>
+  import '../scripts/request-form.ts';
+</script>

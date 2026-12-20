@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RequestForm from '../components/RequestForm.astro';
 import { materials, strengths, pricing } from '../data/pricing.ts';
 import { formatCents } from '../lib/quote.ts';
 import { site } from '../site.ts';
@@ -9,7 +10,7 @@ const faqs = [
   { q: 'What files can I upload?', a: 'STL and 3MF files get an instant price. For STEP, OBJ or other CAD files, send them through the idea form and we will quote by email.' },
   { q: 'How big can you print?', a: `Up to ${b.x} x ${b.y} x ${b.z} mm in one piece. Larger parts can often be printed in sections and joined.` },
   { q: 'How long does it take?', a: `${site.turnaround}. Rush jobs are often possible; ask us.` },
-  { q: 'Can you design a part for me?', a: 'Yes. Send photos, measurements or a sketch through the idea form. We quote the design time and the printing separately before any work starts.' },
+  { q: 'Can you design a part for me?', a: 'Yes. Our 3D design service turns an idea, photos or a few measurements into a print-ready file. We quote the design time and the printing separately before any work starts, and you can also order just the file.' },
   { q: 'Do you offer local pickup?', a: `${site.pickup}. We also ship anywhere in the US, with most of Vermont and New Hampshire arriving in 1 to 3 days.` },
   { q: 'Who owns my design?', a: 'You do. We use your file only to print your order and never share or sell it.' },
 ];
@@ -91,21 +92,8 @@ const faqSchema = {
 
   <section class="section" id="idea">
     <div class="wrap" style="max-width:820px">
-      <h2>No file? Describe your idea</h2>
-      <p class="muted">Tell us what you need and we'll reply within one business day with a quote. Photos with a ruler or coin for scale help a lot.</p>
-      <form class="panel" data-idea-form>
-        <div class="form-grid">
-          <div class="field"><label for="i-name">Name</label><input id="i-name" name="name" type="text" required maxlength="100" autocomplete="name" /></div>
-          <div class="field"><label for="i-email">Email</label><input id="i-email" name="email" type="email" required maxlength="200" autocomplete="email" /></div>
-          <div class="field"><label for="i-town">Town</label><input id="i-town" name="town" type="text" maxlength="100" placeholder="Helps us plan pickup or shipping" /></div>
-          <div class="field"><label for="i-qty">How many?</label><input id="i-qty" name="quantity" type="number" min="1" value="1" /></div>
-          <div class="field full"><label for="i-desc">What do you need?</label><textarea id="i-desc" name="description" required maxlength="4000" placeholder="What it is, what it's for, rough size, color, and any deadline"></textarea></div>
-          <div class="field full"><label for="i-files">Photos, sketches or CAD files (optional, up to 5)</label><input id="i-files" name="files" type="file" multiple accept="image/*,.pdf,.stl,.3mf,.step,.stp,.obj" /></div>
-          <div class="field full" style="display:none" aria-hidden="true"><label for="i-website">Website</label><input id="i-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-        </div>
-        <button class="btn" type="submit">Send my request</button>
-        <p class="alert" data-idea-status hidden></p>
-      </form>
+      <RequestForm heading="No file? Describe your idea" intro="Send an idea, measurements or a photo and we'll design the part for you, or send STEP, OBJ and other files we can't price instantly. We reply within one business day with a quote." />
+      <p class="small muted" style="margin-top:12px">Learn more about our <a href="/3d-design-service/">3D design service</a>.</p>
     </div>
   </section>
 

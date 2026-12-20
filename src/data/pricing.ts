@@ -78,3 +78,38 @@ export const pricing = {
   buildVolumeMm: { x: 256, y: 256, z: 256 },
   maxFileBytes: 50 * 1024 * 1024,
 };
+
+// 3D design service: we model a part from an idea, photos or measurements.
+// Placeholder rates; design time is quoted before any work starts.
+export const design = {
+  hourlyCents: 4000,
+  tiers: [
+    {
+      id: 'simple',
+      name: 'Simple part',
+      fromCents: 2500,
+      examples: 'Spacers, knobs, brackets, caps, adapters, name signs',
+      detail: 'Basic shapes from a few measurements. Usually ready to print in 1 to 2 days.',
+    },
+    {
+      id: 'standard',
+      name: 'Fitted part',
+      fromCents: 6000,
+      examples: 'Replacement parts, enclosures, mounts, organizers, game inserts',
+      detail: 'Parts that must fit something else. We may print a quick test piece to check fit.',
+    },
+    {
+      id: 'complex',
+      name: 'Complex or artistic',
+      fromCents: 0, // quoted per job
+      examples: 'Multi-part assemblies, figurines, logos in 3D, product prototypes',
+      detail: 'Quoted after we talk through the details. Often done in stages with check-ins.',
+    },
+  ],
+  // What customers can ask for on the request form.
+  services: [
+    { id: 'design-print', label: 'Design it and print it' },
+    { id: 'design-only', label: 'Design the 3D file only' },
+    { id: 'print-file', label: 'Print a file I already have' },
+  ],
+};

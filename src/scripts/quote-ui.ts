@@ -2,7 +2,6 @@
 // draws a shaded preview, prices it, and sends the order to checkout.
 import { parseModel, measure, priceQuote, formatCents, ModelError, type Mesh, type ModelStats } from '../lib/quote.ts';
 import { materials, pricing } from '../data/pricing.ts';
-import { toast } from './cart.ts';
 
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
 
@@ -182,34 +181,3 @@ document.querySelectorAll('input[name="material"]').forEach((el) => el.addEventL
 document.querySelectorAll('input[name="strength"]').forEach((el) => el.addEventListener('change', update));
 qtyInput.addEventListener('input', update);
 orderBtn.addEventListener('click', order);
-
-// Idea form: sent as multipart so photos and files come along.
-const ideaForm = document.querySelector<HTMLFormElement>('[data-idea-form]');
-const ideaStatus = $<HTMLElement>('[data-idea-status]');
-ideaForm?.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = ideaForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const data = new FormData(ideaForm);
-  const files = data.getAll('files').filter((f) => f instanceof File && f.size > 0) as File[];
-  if (files.length > 5) {
-    showError(ideaStatus, 'Please attach up to 5 files.');
-    return;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Sending...';
-  try {
-    const res = await fetch('/api/request', { method: 'POST', body: data });
-    const out: { error?: string } = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || 'Your request could not be sent. Please email us instead.');
-    ideaForm.reset();
-    ideaStatus.className = 'alert';
-    showError(ideaStatus, "Thanks! We got your request and will reply by email within one business day.");
-    toast('Request sent');
-  } catch (err) {
-    ideaStatus.className = 'alert error';
-    showError(ideaStatus, err instanceof Error ? err.message : String(err));
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Send my request';
-  }
-});

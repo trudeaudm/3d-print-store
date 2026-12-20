@@ -174,3 +174,6 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .cart-btn:focus-v
 .toast.show { display: block; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [id] { scroll-margin-top: 84px; }
+.band .steps li { color: var(--ink); }
+.band .steps p { color: var(--ink-soft); margin: 0; }
+input[type="date"] { font: inherit; padding: 11px 12px; border: 1px solid #cfc7ba; border-radius: 10px; background: #fff; width: 100%; }
