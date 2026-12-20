@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { productsIn } from '../../data/products.ts';
+import { collections, type Collection } from '../../data/collections.ts';
+
+export function getStaticPaths() {
+  return collections.map((c) => ({ params: { collection: c.slug }, props: { collection: c } }));
+}
+const { collection } = Astro.props as { collection: Collection };
+const items = productsIn(collection.slug);
+---
+<Base title={collection.seo} description={`${collection.blurb} Printed in St. Johnsbury, Vermont, with local pickup or shipping.`}>
+  <section class="section">
+    <div class="wrap">
+      <h1>{collection.name}</h1>
+      <p class="lead">{collection.blurb}</p>
+      <ul class="chips">
+        <li><a href="/shop/">All</a></li>
+        {collections.map((c) => <li><a href={`/shop/${c.slug}/`} aria-current={c.slug === collection.slug ? 'page' : undefined}>{c.name}</a></li>)}
+      </ul>
+      <div class="grid">{items.map((p) => <ProductCard product={p} />)}</div>
+    </div>
+  </section>
+</Base>

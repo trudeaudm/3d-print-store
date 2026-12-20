@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thank you for your order" description="Order confirmation." noindex>
+  <section class="section">
+    <div class="wrap" style="max-width:720px;text-align:center">
+      <h1>Thank you!</h1>
+      <p class="lead" style="margin:0 auto">Your order is in. A receipt is on its way to your email, and we'll write again when your print is ready to ship or pick up.</p>
+      <p style="margin-top:28px"><a class="btn alt" href="/shop/">Keep shopping</a></p>
+    </div>
+  </section>
+  <script>
+    // The order is paid, so empty the cart.
+    if (new URLSearchParams(location.search).get('from') === 'cart') localStorage.removeItem('cart-v1');
+  </script>
+</Base>

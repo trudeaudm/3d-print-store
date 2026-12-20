@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+// Replace these with photos of real jobs (put them in /public/images/gallery).
+const jobs = [
+  { title: 'Replacement dishwasher rack clip', where: 'Sample entry', text: 'The part was discontinued. We measured the broken one and printed a set of six in PETG.', image: '/images/clips.svg' },
+  { title: 'Wedding cake topper', where: 'Sample entry', text: 'The couple\'s initials and date in silk gold, delivered two days before the wedding.', image: '/images/nameplate.svg' },
+  { title: 'Board game insert', where: 'Sample entry', text: 'A custom organizer that cut setup time in half for a big strategy game.', image: '/images/trays.svg' },
+  { title: 'Snowmobile gauge mount', where: 'Sample entry', text: 'Weatherproof ASA bracket designed from photos and two measurements.', image: '/images/hook.svg' },
+];
+---
+<Base title="Gallery of custom 3D prints" description="Examples of custom 3D printing jobs from our St. Johnsbury, Vermont studio: replacement parts, gifts, game inserts and mounts.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Gallery</h1>
+      <p class="lead">The kinds of custom jobs we take on. These are sample entries until real job photos are added.</p>
+      <div class="grid">
+        {jobs.map((j) => (
+          <article class="card">
+            <div class="card-img"><img src={j.image} alt={j.title} loading="lazy" /></div>
+            <div class="card-body">
+              <h3>{j.title}</h3>
+              <p class="small muted" style="margin:0 0 6px">{j.where}</p>
+              <p class="small" style="margin:0">{j.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:32px"><a class="btn" href="/custom-3d-printing/">Start your own custom print</a></p>
+    </div>
+  </section>
+</Base>

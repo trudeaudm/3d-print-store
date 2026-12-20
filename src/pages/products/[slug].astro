@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, productsIn, type Product } from '../../data/products.ts';
+import { collectionBySlug } from '../../data/collections.ts';
+import { formatCents } from '../../lib/quote.ts';
+import { site } from '../../site.ts';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+const { product: p } = Astro.props as { product: Product };
+const collection = collectionBySlug(p.collection);
+const related = productsIn(p.collection).filter((r) => r.id !== p.id).slice(0, 4);
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: p.description,
+    image: new URL(p.image, site.url).href,
+    material: p.material,
+    brand: { '@type': 'Brand', name: site.name },
+    offers: {
+      '@type': 'Offer',
+      price: (p.priceCents / 100).toFixed(2),
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: new URL(`/products/${p.slug}/`, site.url).href,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Shop', item: new URL('/shop/', site.url).href },
+      ...(collection ? [{ '@type': 'ListItem', position: 2, name: collection.name, item: new URL(`/shop/${collection.slug}/`, site.url).href }] : []),
+      { '@type': 'ListItem', position: collection ? 3 : 2, name: p.name },
+    ],
+  },
+];
+---
+<Base title={p.name} description={`${p.summary} 3D printed in ${p.material} in St. Johnsbury, Vermont. ${formatCents(p.priceCents)}.`} image={p.image} schema={schema}>
+  <section class="section">
+    <div class="wrap">
+      <p class="small"><a href="/shop/">Shop</a>{collection && <> / <a href={`/shop/${collection.slug}/`}>{collection.name}</a></>}</p>
+      <div class="product">
+        <div class="product-img"><img src={p.image} alt={p.name} width="600" height="600" /></div>
+        <div>
+          <h1>{p.name}</h1>
+          <p class="total" style="font-size:1.6rem">{formatCents(p.priceCents)}</p>
+          <p class="lead" style="font-size:1.05rem">{p.description}</p>
+          <form data-add-form data-id={p.id}>
+            <div class="field">
+              <label for="color">Color</label>
+              <select id="color" name="color">{p.colors.map((c) => <option>{c}</option>)}</select>
+            </div>
+            {p.personalization && (
+              <div class="field">
+                <label for="text">{p.personalization.label}</label>
+                <input id="text" name="text" type="text" maxlength={p.personalization.maxLength} required />
+              </div>
+            )}
+            <div class="field" style="max-width:120px">
+              <label for="qty">Quantity</label>
+              <input id="qty" name="qty" type="number" min="1" max="20" value="1" />
+            </div>
+            <button class="btn" type="submit">Add to cart</button>
+          </form>
+          <dl class="specs">
+            <dt>Material</dt><dd>{p.material}</dd>
+            <dt>Size</dt><dd>{p.size}</dd>
+            <dt>Made</dt><dd>Printed to order in St. Johnsbury, VT</dd>
+            <dt>Delivery</dt><dd>{site.pickup}, or shipped</dd>
+          </dl>
+          <p class="small muted" style="margin-top:20px">Want it in another size or color, or with your logo? <a href="/custom-3d-printing/#idea">Ask for a custom version</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <h2>You might also like</h2>
+        <div class="grid">{related.map((r) => <ProductCard product={r} />)}</div>
+      </div>
+    </section>
+  )}
+  <script>
+    import { addToCart } from '../../scripts/cart.ts';
+    const form = document.querySelector<HTMLFormElement>('[data-add-form]');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const text = String(data.get('text') ?? '').trim();
+      addToCart({
+        id: form.dataset.id!,
+        color: String(data.get('color')),
+        ...(text ? { text } : {}),
+        qty: Math.max(1, Math.min(20, Number(data.get('qty')) || 1)),
+      });
+    });
+  </script>
+</Base>

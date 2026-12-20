@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.ts';
+import { formatCents } from '../lib/quote.ts';
+---
+<Base title="Shipping, returns and policies" description="Shipping, local pickup, returns and file privacy policies for our 3D printing shop.">
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <h1>Shipping, returns and policies</h1>
+      <p class="small muted">Draft policies. Review them before launch.</p>
+      <h2>Shipping and pickup</h2>
+      <p>{site.turnaround}. Orders ship by USPS or UPS with tracking. Orders over {formatCents(site.freeShippingOverCents)} ship free. {site.pickup}; choose pickup at checkout and we'll email you when it's ready.</p>
+      <h2>Returns</h2>
+      <p>Stocked items can be returned unused within 30 days. Custom and personalized items are made just for you, so they can't be returned, but if something arrives broken or doesn't match what you ordered, we'll reprint it or refund you.</p>
+      <h2>Print tolerances</h2>
+      <p>3D printed parts show fine layer lines and can vary by about 0.2 mm. For parts that must fit precisely, tell us in the order notes and we'll check fit before printing a full run.</p>
+      <h2>Your files</h2>
+      <p>Files you upload are used only to quote and print your order. We never share or sell them, and we delete them 90 days after your order ships unless you ask us to keep them for reorders.</p>
+      <h2>What we won't print</h2>
+      <p>Weapons or weapon parts, items that copy someone else's trademark or copyrighted design without permission, or anything illegal.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import type { Product } from '../data/products.ts';
+import { formatCents } from '../lib/quote.ts';
+interface Props { product: Product }
+const { product: p } = Astro.props;
+---
+<a class="card" href={`/products/${p.slug}/`}>
+  <div class="card-img"><img src={p.image} alt={p.name} loading="lazy" width="400" height="400" /></div>
+  <div class="card-body">
+    <h3>{p.name}</h3>
+    <p class="small muted" style="margin:0 0 8px">{p.summary}</p>
+    <span class="price">{formatCents(p.priceCents)}</span>
+  </div>
+</a>

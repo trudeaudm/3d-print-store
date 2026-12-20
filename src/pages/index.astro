@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../data/products.ts';
+import { collections } from '../data/collections.ts';
+import { site } from '../site.ts';
+const featured = products.filter((p) => p.featured);
+---
+<Base title={site.name} description={`Custom 3D printing in ${site.address.locality}, Vermont. Upload a file for an instant price, or shop printed gifts, fidgets and desk gadgets. Local pickup or shipping across New England.`}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="muted" style="font-weight:600;margin:0 0 8px">3D printing studio in {site.address.locality}, Vermont</p>
+        <h1>Custom 3D prints, made in the Northeast Kingdom</h1>
+        <p class="lead">Upload a 3D file and see your price in seconds, or tell us your idea and we'll design it. We also stock printed gifts, fidgets and desk gadgets.</p>
+        <div class="hero-actions">
+          <a class="btn amber" href="/custom-3d-printing/#quote">Upload a file for a price</a>
+          <a class="btn alt" href="/shop/">Shop printed goods</a>
+        </div>
+        <ul class="badges">
+          <li>Instant online quotes</li>
+          <li>Local pickup in St. Johnsbury</li>
+          <li>Ships across Vermont and New Hampshire</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="/images/hero.svg" alt="A 3D printer printing an orange part, surrounded by printed gears and a dragon" width="520" height="420" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px">
+    <div class="wrap paths">
+      <div class="path">
+        <h3>Have a 3D file?</h3>
+        <p class="muted">Drop in an STL or 3MF file, choose a material and strength, and pay online. Your price updates as you change options.</p>
+        <a class="btn" href="/custom-3d-printing/#quote">Get an instant quote</a>
+      </div>
+      <div class="path">
+        <h3>Just have an idea?</h3>
+        <p class="muted">A broken knob, a part for your business, a gift with a name on it. Send a photo and a few words, and we'll reply with a quote within one business day.</p>
+        <a class="btn alt" href="/custom-3d-printing/#idea">Describe your idea</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+        <h2>Popular right now</h2>
+        <a href="/shop/">See everything</a>
+      </div>
+      <div class="grid">{featured.map((p) => <ProductCard product={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Shop by category</h2>
+      <ul class="chips">
+        {collections.map((c) => <li><a href={`/shop/${c.slug}/`}>{c.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <h2>How custom orders work</h2>
+      <ol class="steps">
+        <li><h3>Upload or describe</h3><p>Send a file for an instant price, or tell us what you need.</p></li>
+        <li><h3>Approve and pay</h3><p>Nothing prints until you've seen the price and paid.</p></li>
+        <li><h3>We print and check</h3><p>Every part is inspected, and we send a photo before it ships.</p></li>
+        <li><h3>Pick up or ship</h3><p>Free pickup in St. Johnsbury, or shipped to your door.</p></li>
+      </ol>
+    </div>
+  </section>
+</Base>

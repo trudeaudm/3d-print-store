@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { site } from '../site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  // Extra structured data for this page (a Product, a FAQ).
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const { title, description, image = '/images/og.svg', schema = [], noindex = false } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/shop/', label: 'Shop' },
+  { href: '/custom-3d-printing/', label: 'Custom prints' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+
+// Local business details for search engines. Keep name, address and phone
+// identical to the Google Business Profile.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: site.name,
+  description: site.tagline,
+  url: site.url,
+  email: site.email,
+  ...(site.phone ? { telephone: site.phone } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  areaServed: site.serviceArea.map((name) => ({ '@type': 'State', name })),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="visually-hidden" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="logo" href="/">
+          <img class="logo-mark" src="/favicon.svg" alt="" width="32" height="32" />
+          <span>{site.name}</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+        <div class="header-actions">
+          <a class="btn amber" href="/custom-3d-printing/#quote">Get a quote</a>
+          <button class="cart-btn" type="button" data-cart-open aria-label="Open cart">
+            Cart <span class="cart-count" data-cart-count>0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h3>{site.name}</h3>
+          <p>{site.tagline}. Based in {site.address.locality}, {site.address.region}, printing for {site.serviceArea.slice(0, -1).join(', ')} and {site.serviceArea.at(-1)}, with shipping nationwide.</p>
+          <p>{site.pickup}.</p>
+        </div>
+        <div>
+          <h3>Shop</h3>
+          <ul>
+            <li><a href="/shop/">All products</a></li>
+            <li><a href="/custom-3d-printing/">Custom 3D printing</a></li>
+            <li><a href="/gallery/">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/policies/">Shipping and returns</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap small" style="margin-top:24px">&copy; {new Date().getFullYear()} {site.name}</div>
+    </footer>
+
+    <div class="drawer" data-drawer aria-hidden="true">
+      <div class="drawer-bg" data-cart-close></div>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="drawer-head">
+          <h2 id="cart-title">Your cart</h2>
+          <button class="close-btn" type="button" data-cart-close aria-label="Close cart">&times;</button>
+        </div>
+        <div class="drawer-items" data-cart-items></div>
+        <div class="drawer-foot">
+          <div class="drawer-total"><span>Subtotal</span><span data-cart-subtotal>$0.00</span></div>
+          <p class="small muted" style="margin:0">Shipping or free local pickup is chosen at checkout.</p>
+          <p class="alert error" data-cart-error hidden></p>
+          <button class="btn" type="button" data-checkout>Check out</button>
+        </div>
+      </aside>
+    </div>
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script>
+      import '../scripts/cart.ts';
+      const btn = document.querySelector<HTMLButtonElement>('[data-menu]');
+      const nav = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = nav?.classList.toggle('open') ?? false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>
