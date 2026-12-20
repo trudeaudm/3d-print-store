@@ -31,7 +31,8 @@ const business = {
   '@context': 'https://schema.org',
   '@type': 'Store',
   name: site.name,
-  description: site.tagline,
+  description: site.description,
+  slogan: site.tagline,
   url: site.url,
   email: site.email,
   ...(site.phone ? { telephone: site.phone } : {}),
@@ -104,7 +105,8 @@ const business = {
         <div class="footer-grid">
           <div>
             <a class="logo" href="/"><img class="logo-mark" src="/favicon.svg" alt="" width="34" height="34" /><span>{site.name}</span></a>
-            <p>{site.tagline}. Based in {site.address.locality}, {site.address.region}, printing for {site.serviceArea.slice(0, -1).join(', ')} and {site.serviceArea.at(-1)}, with shipping nationwide.</p>
+            <p class="footer-tagline">{site.tagline}</p>
+            <p>{site.description}. Based in {site.address.locality}, {site.address.region}, printing for {site.serviceArea.slice(0, -1).join(', ')} and {site.serviceArea.at(-1)}, with shipping nationwide.</p>
             <p>{site.pickup}.</p>
           </div>
           <div>

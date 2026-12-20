@@ -3,7 +3,8 @@
 // once the business name and domain are chosen.
 export const site = {
   name: 'Printsmith',
-  tagline: 'Custom 3D prints and fun printed goods from Vermont',
+  tagline: 'Gutenberg printed words. We print everything else.',
+  description: 'Custom 3D printing, 3D design and printed goods from St. Johnsbury, Vermont',
   url: 'https://example.com', // the store's domain once registered
   email: 'orders@example.com',
   phone: '',

@@ -361,3 +361,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--f
   .badge { top: 8px; left: 8px; font-size: 0.7rem; }
 }
 .page-hero.colored .crumbs { color: rgba(255,255,255,0.85); }
+.footer-tagline { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--amber-2); }
