@@ -4,10 +4,14 @@ import { site } from '../site.ts';
 import { formatCents } from '../lib/quote.ts';
 ---
 <Base title="Shipping, returns and policies" description="Shipping, local pickup, returns and file privacy policies for our 3D printing shop.">
-  <section class="section">
-    <div class="wrap" style="max-width:820px">
-      <h1>Shipping, returns and policies</h1>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 data-reveal>Shipping, returns and policies</h1>
       <p class="small muted">Draft policies. Review them before launch.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap" style="max-width:820px">
       <h2>Shipping and pickup</h2>
       <p>{site.turnaround}. Orders ship by USPS or UPS with tracking. Orders over {formatCents(site.freeShippingOverCents)} ship free. {site.pickup}; choose pickup at checkout and we'll email you when it's ready.</p>
       <h2>Returns</h2>

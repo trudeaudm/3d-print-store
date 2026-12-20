@@ -9,10 +9,14 @@ const jobs = [
 ];
 ---
 <Base title="Gallery of custom 3D prints" description="Examples of custom 3D printing jobs from our St. Johnsbury, Vermont studio: replacement parts, gifts, game inserts and mounts.">
-  <section class="section">
+  <section class="page-hero">
     <div class="wrap">
-      <h1>Gallery</h1>
+      <h1 data-reveal>Gallery</h1>
       <p class="lead">The kinds of custom jobs we take on. These are sample entries until real job photos are added.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap">
       <div class="grid">
         {jobs.map((j) => (
           <article class="card">

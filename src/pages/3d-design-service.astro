@@ -31,32 +31,32 @@ const schema = [
 ---
 <Base title="3D design service: we make the file and print it" description="No 3D file? Printsmith designs it from your idea, sketch, photos or measurements, then prints it in St. Johnsbury, VT or sends you the file. Replacement parts, mounts, prototypes and gifts." schema={schema}>
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div>
-        <p class="muted" style="font-weight:600;margin:0 0 8px">3D design service</p>
-        <h1>Bring an idea or a few measurements. We'll make the file and print it.</h1>
-        <p class="lead">Broken part, missing piece, a gadget you wish existed? We design it in CAD from your description, photos or the original, show you a preview, then print it or hand you the file.</p>
-        <div class="hero-actions">
+        <span class="kicker" data-reveal>3D design service</span>
+        <h1 data-reveal style="--d:80ms">Bring an idea. <em>We'll make the file</em> and print it.</h1>
+        <p class="lead" data-reveal style="--d:160ms">Broken part, missing piece, a gadget you wish existed? We design it in CAD from your description, photos or the original, show you a preview, then print it or hand you the file.</p>
+        <div class="hero-actions" data-reveal style="--d:240ms">
           <a class="btn amber" href="#request">Start a design request</a>
-          <a class="btn alt" href="#pricing">See pricing</a>
+          <a class="btn ghost-light" href="#pricing">See pricing</a>
         </div>
-        <ul class="badges">
+        <ul class="trust" data-reveal style="--d:320ms">
           <li>Preview before anything prints</li>
           <li>You own the file</li>
           <li>Design-only option</li>
         </ul>
       </div>
-      <div class="hero-art">
-        <img src="/images/design.svg" alt="A caliper measuring a broken knob beside its 3D model on screen and the finished printed part" width="520" height="420" />
+      <div class="hero-art" data-reveal style="--d:200ms">
+        <img style="border-radius:24px" src="/images/design.svg" alt="A caliper measuring a broken knob beside its 3D model on screen and the finished printed part" width="520" height="420" />
       </div>
     </div>
   </section>
 
   <section class="section band">
     <div class="wrap">
-      <h2>How it works</h2>
+      <h2 data-reveal>How it works</h2>
       <ol class="steps">
-        <li><h3>Tell us the idea</h3><p>Describe it, add measurements or photos, or drop off the original.</p></li>
+        <li data-reveal><h3>Tell us the idea</h3><p>Describe it, add measurements or photos, or drop off the original.</p></li>
         <li><h3>Get a quote</h3><p>Design time and printing are priced separately, within one business day.</p></li>
         <li><h3>Approve a preview</h3><p>We send renders of the model. Changes are part of the price.</p></li>
         <li><h3>Print or download</h3><p>We print, check and ship it, or send you the files.</p></li>
@@ -70,7 +70,7 @@ const schema = [
       <p class="lead">Design is billed at {formatCents(design.hourlyCents)} an hour, with these typical starting prices. Printing is priced the same as any custom print.</p>
       <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
         {design.tiers.map((t) => (
-          <div class="path">
+          <div class="path" data-reveal>
             <h3>{t.name}</h3>
             <p class="total" style="font-size:1.5rem">{t.fromCents ? `From ${formatCents(t.fromCents)}` : 'Quoted per job'}</p>
             <p>{t.detail}</p>

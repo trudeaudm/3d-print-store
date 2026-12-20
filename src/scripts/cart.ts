@@ -59,13 +59,20 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 function render() {
   const lines = readCart();
   const count = lines.reduce((n, l) => n + l.qty, 0);
-  document.querySelectorAll('[data-cart-count]').forEach((el) => (el.textContent = String(count)));
+  document.querySelectorAll('[data-cart-count]').forEach((el) => {
+    if (el.textContent !== String(count)) {
+      el.textContent = String(count);
+      el.classList.remove('bump');
+      void (el as HTMLElement).offsetWidth; // restart the animation
+      el.classList.add('bump');
+    }
+  });
   const box = document.querySelector('[data-cart-items]');
   const subtotalEl = document.querySelector('[data-cart-subtotal]');
   const checkout = document.querySelector<HTMLButtonElement>('[data-checkout]');
   if (!box || !subtotalEl || !checkout) return;
   if (!lines.length) {
-    box.innerHTML = '<p class="muted">Your cart is empty.</p>';
+    box.innerHTML = '<div class="empty-cart"><p>Your cart is empty.</p><a class="btn alt" href="/shop/">Browse the shop</a></div>';
   } else {
     box.innerHTML = lines
       .map((l, i) => {

@@ -1,0 +1,40 @@
+---
+// Category tabs, a sort menu and the product grid, shared by the shop pages.
+import ProductCard from './ProductCard.astro';
+import type { Product } from '../data/products.ts';
+import { collections } from '../data/collections.ts';
+interface Props { items: Product[]; current?: string }
+const { items, current } = Astro.props;
+---
+<div class="shop-bar">
+  <ul class="tabs">
+    <li><a href="/shop/" aria-current={!current ? 'page' : undefined}>All</a></li>
+    {collections.map((c) => (
+      <li><a href={`/shop/${c.slug}/`} style={`--c:${c.color}`} aria-current={c.slug === current ? 'page' : undefined}><span class="dot"></span>{c.name}</a></li>
+    ))}
+  </ul>
+  <label class="small" style="display:flex;align-items:center;gap:8px">
+    <span>Sort</span>
+    <select data-sort aria-label="Sort products">
+      <option value="featured">Popular first</option>
+      <option value="low">Price, low to high</option>
+      <option value="high">Price, high to low</option>
+    </select>
+  </label>
+</div>
+<p class="small muted" style="margin:-12px 0 20px">{items.length} {items.length === 1 ? 'item' : 'items'}</p>
+<div class="grid" data-grid>{items.map((p, i) => <ProductCard product={p} delay={(i % 4) * 70} />)}</div>
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const sel = document.querySelector<HTMLSelectElement>('[data-sort]');
+  const original = grid ? [...grid.children] : [];
+  sel?.addEventListener('change', () => {
+    if (!grid) return;
+    const cards = [...original] as HTMLElement[];
+    const price = (el: HTMLElement) => Number(el.dataset.price);
+    if (sel.value === 'low') cards.sort((a, b) => price(a) - price(b));
+    else if (sel.value === 'high') cards.sort((a, b) => price(b) - price(a));
+    else cards.sort((a, b) => Number(b.dataset.featured) - Number(a.dataset.featured) || original.indexOf(a) - original.indexOf(b));
+    grid.replaceChildren(...cards);
+  });
+</script>

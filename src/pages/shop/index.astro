@@ -1,19 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductCard from '../../components/ProductCard.astro';
+import ShopGrid from '../../components/ShopGrid.astro';
 import { products } from '../../data/products.ts';
-import { collections } from '../../data/collections.ts';
+const items = [...products].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 ---
-<Base title="Shop 3D printed gifts, toys and gadgets" description="Shop 3D printed personalized gifts, fidget toys, board game accessories and desk gadgets, printed in St. Johnsbury, Vermont.">
-  <section class="section">
+<Base title="Shop 3D printed toys, games and household gadgets" description="Shop 3D printed toys, fidgets, dice towers, board game accessories and household gadgets, printed to order in St. Johnsbury, Vermont.">
+  <section class="page-hero">
     <div class="wrap">
-      <h1>Shop</h1>
-      <p class="lead">Every item is printed to order in our Vermont studio, usually within a few days.</p>
-      <ul class="chips">
-        <li><a href="/shop/" aria-current="page">All</a></li>
-        {collections.map((c) => <li><a href={`/shop/${c.slug}/`}>{c.name}</a></li>)}
-      </ul>
-      <div class="grid">{products.map((p) => <ProductCard product={p} />)}</div>
+      <h1 data-reveal>Shop</h1>
+      <p class="lead" data-reveal style="--d:80ms">Toys, games and household gadgets, printed to order in our Vermont studio.</p>
     </div>
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap"><ShopGrid items={items} /></div>
   </section>
 </Base>

@@ -21,19 +21,21 @@ const faqSchema = {
 };
 ---
 <Base title="Custom 3D printing service in Vermont" description={`Custom 3D printing in St. Johnsbury, VT. Upload an STL or 3MF file for an instant price, or send us your idea. PLA, PETG, ASA and TPU. Local pickup or shipping across VT and NH.`} schema={[faqSchema]}>
-  <section class="section" style="padding-bottom:24px">
+  <section class="page-hero">
     <div class="wrap">
-      <h1>Custom 3D printing</h1>
-      <p class="lead">Replacement parts, prototypes, gifts and small production runs, printed in St. Johnsbury for customers across Vermont, New Hampshire and beyond.</p>
+      <span class="kicker" data-reveal>Instant quote</span>
+      <h1 data-reveal style="--d:80ms">Custom 3D printing</h1>
+      <p class="lead" data-reveal style="--d:160ms">Replacement parts, prototypes, gifts and small production runs, printed in St. Johnsbury for customers across Vermont, New Hampshire and beyond.</p>
     </div>
   </section>
 
-  <section class="section" id="quote" style="padding-top:0">
+  <section class="section" id="quote" style="padding-top:40px">
     <div class="wrap quote">
       <div class="panel">
         <h2>1. Upload your file</h2>
         <label class="drop" data-drop>
           <input type="file" accept=".stl,.3mf" data-file />
+          <svg class="up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
           <strong>Drop an STL or 3MF file here</strong><br />
           <span class="muted small">or click to choose one (up to {Math.round(pricing.maxFileBytes / 1024 / 1024)} MB). Units should be millimetres.</span>
         </label>

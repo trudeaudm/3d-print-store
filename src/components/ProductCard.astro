@@ -1,14 +1,18 @@
 ---
 import type { Product } from '../data/products.ts';
+import { collectionBySlug } from '../data/collections.ts';
 import { formatCents } from '../lib/quote.ts';
-interface Props { product: Product }
-const { product: p } = Astro.props;
+interface Props { product: Product; delay?: number }
+const { product: p, delay = 0 } = Astro.props;
+const cat = collectionBySlug(p.collection);
 ---
-<a class="card" href={`/products/${p.slug}/`}>
+<a class="card" href={`/products/${p.slug}/`} data-reveal style={`--d:${delay}ms`} data-price={p.priceCents} data-featured={p.featured ? 1 : 0}>
+  {p.personalization ? <span class="badge">Personalize it</span> : p.featured && <span class="badge hot">Popular</span>}
   <div class="card-img"><img src={p.image} alt={p.name} loading="lazy" width="400" height="400" /></div>
   <div class="card-body">
+    {cat && <span class="card-cat">{cat.name}</span>}
     <h3>{p.name}</h3>
-    <p class="small muted" style="margin:0 0 8px">{p.summary}</p>
-    <span class="price">{formatCents(p.priceCents)}</span>
+    <p class="small muted" style="margin:0">{p.summary}</p>
+    <div class="card-foot"><span class="price">{formatCents(p.priceCents)}</span><span class="view">View</span></div>
   </div>
 </a>

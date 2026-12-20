@@ -1,35 +1,42 @@
 export interface Collection {
   slug: string;
   name: string;
+  tagline: string;
   blurb: string;
-  // Phrase used in the page title and description, written for search.
+  // Phrase used in the page title, written for search.
   seo: string;
+  image: string;
+  // Accent colour for this category's tile and header.
+  color: string;
 }
 
 export const collections: Collection[] = [
   {
-    slug: 'personalized',
-    name: 'Personalized gifts',
-    blurb: 'Name keychains, desk nameplates, lithophanes and cake toppers, printed with your words.',
-    seo: 'Personalized 3D printed gifts',
+    slug: 'toys',
+    name: 'Toys',
+    tagline: 'Wiggle, flex, spin',
+    blurb: 'Articulated dragons, flexi critters, fidgets and name keychains that move straight off the printer.',
+    seo: '3D printed toys, fidgets and articulated animals',
+    image: '/images/dragon.svg',
+    color: '#7b5cd6',
   },
   {
-    slug: 'fidgets-and-toys',
-    name: 'Fidgets and toys',
-    blurb: 'Articulated animals, flexi critters and fidgets that move straight off the printer.',
-    seo: '3D printed fidget toys and articulated animals',
+    slug: 'games',
+    name: 'Games',
+    tagline: 'Better game nights',
+    blurb: 'Dice towers, token trays and board game organizers that make setup faster and the table tidier.',
+    seo: '3D printed dice towers and board game accessories',
+    image: '/images/dicetower.svg',
+    color: '#d0573a',
   },
   {
-    slug: 'tabletop-and-games',
-    name: 'Tabletop and games',
-    blurb: 'Board game organizers, dice towers and token trays that make game night tidier.',
-    seo: '3D printed board game inserts and dice towers',
-  },
-  {
-    slug: 'home-and-desk',
-    name: 'Home and desk',
-    blurb: 'Device stands, cable clips, hooks and planters that solve small everyday problems.',
-    seo: '3D printed desk organizers and home gadgets',
+    slug: 'household',
+    name: 'Household',
+    tagline: 'Small fixes, big difference',
+    blurb: 'Stands, hooks, cable clips, planters, nameplates and night lights for the home and office.',
+    seo: '3D printed home gadgets, organizers and decor',
+    image: '/images/planter.svg',
+    color: '#2f8f5b',
   },
 ];
 

@@ -1,0 +1,45 @@
+---
+// Animated 3D printer for the home page hero: the print head sweeps back and
+// forth while an orange part builds up layer by layer, then starts over.
+---
+<svg class="printer" viewBox="0 0 520 460" role="img" aria-label="A 3D printer building an orange part layer by layer">
+  <defs>
+    <linearGradient id="frame" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2d3a34" /><stop offset="1" stop-color="#1b2420" /></linearGradient>
+    <linearGradient id="part" x1="0" x2="1"><stop offset="0" stop-color="#f08a24" /><stop offset="1" stop-color="#ffb25c" /></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffb25c" stop-opacity="0.9" /><stop offset="1" stop-color="#ffb25c" stop-opacity="0" /></radialGradient>
+  </defs>
+  <ellipse cx="260" cy="430" rx="210" ry="16" fill="#000" opacity="0.35" />
+  <!-- spool -->
+  <g transform="translate(430 90)">
+    <circle r="44" fill="#26332d" stroke="#3b4a43" stroke-width="3" />
+    <g class="spool"><circle r="34" fill="#f08a24" /><circle r="34" fill="none" stroke="#c96f1b" stroke-width="2" stroke-dasharray="4 6" /><circle r="12" fill="#26332d" /><rect x="-3" y="-34" width="6" height="22" fill="#26332d" /></g>
+  </g>
+  <path d="M430 134 C 430 170, 300 120, 262 152" fill="none" stroke="#f08a24" stroke-width="2.5" />
+  <!-- frame -->
+  <rect x="60" y="40" width="400" height="380" rx="22" fill="url(#frame)" stroke="#3b4a43" stroke-width="2" />
+  <rect x="84" y="64" width="352" height="310" rx="12" fill="#0f1a15" />
+  <rect x="84" y="64" width="352" height="310" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.06" />
+  <!-- bed -->
+  <rect x="120" y="330" width="280" height="14" rx="4" fill="#3d4c45" />
+  <rect x="120" y="330" width="280" height="4" rx="2" fill="#6d7f76" />
+  <!-- part, built bottom-up -->
+  <g>
+    <rect class="layer l1" x="200" y="310" width="120" height="20" rx="3" fill="url(#part)" />
+    <rect class="layer l2" x="206" y="290" width="108" height="20" rx="3" fill="url(#part)" />
+    <rect class="layer l3" x="214" y="270" width="92" height="20" rx="3" fill="url(#part)" />
+    <rect class="layer l4" x="224" y="250" width="72" height="20" rx="3" fill="url(#part)" />
+    <rect class="layer l5" x="236" y="230" width="48" height="20" rx="3" fill="url(#part)" />
+  </g>
+  <!-- gantry rail -->
+  <rect x="96" y="150" width="328" height="10" rx="5" fill="#4a5b53" />
+  <!-- moving print head -->
+  <g class="gantry">
+    <rect x="228" y="132" width="64" height="48" rx="10" fill="#e9efe9" />
+    <rect x="236" y="142" width="48" height="10" rx="4" fill="#1f4d3a" />
+    <path d="M252 180h16l-5 14h-6z" fill="#9aa7a0" />
+    <circle class="nozzle-glow" cx="260" cy="198" r="16" fill="url(#glow)" />
+  </g>
+  <!-- control screen -->
+  <rect x="96" y="388" width="88" height="20" rx="5" fill="#0f1a15" />
+  <rect x="102" y="394" width="48" height="8" rx="3" fill="#2a6b50" />
+</svg>

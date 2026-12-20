@@ -43,11 +43,11 @@ const schema = [
 <Base title={p.name} description={`${p.summary} 3D printed in ${p.material} in St. Johnsbury, Vermont. ${formatCents(p.priceCents)}.`} image={p.image} schema={schema}>
   <section class="section">
     <div class="wrap">
-      <p class="small"><a href="/shop/">Shop</a>{collection && <> / <a href={`/shop/${collection.slug}/`}>{collection.name}</a></>}</p>
+      <p class="crumbs"><a href="/shop/">Shop</a>{collection && <> / <a href={`/shop/${collection.slug}/`}>{collection.name}</a></>} / {p.name}</p>
       <div class="product">
-        <div class="product-img"><img src={p.image} alt={p.name} width="600" height="600" /></div>
+        <div class="product-img" data-reveal><img src={p.image} alt={p.name} width="600" height="600" /></div>
         <div>
-          <h1>{p.name}</h1>
+          <h1 style="font-size:clamp(2rem,4vw,3rem)">{p.name}</h1>
           <p class="total" style="font-size:1.6rem">{formatCents(p.priceCents)}</p>
           <p class="lead" style="font-size:1.05rem">{p.description}</p>
           <form data-add-form data-id={p.id}>
@@ -65,8 +65,13 @@ const schema = [
               <label for="qty">Quantity</label>
               <input id="qty" name="qty" type="number" min="1" max="20" value="1" />
             </div>
-            <button class="btn" type="submit">Add to cart</button>
+            <button class="btn amber" type="submit" style="width:100%">Add to cart</button>
           </form>
+          <div class="perks">
+            <div><b>Made to order</b>Printed in Vermont</div>
+            <div><b>Free pickup</b>In St. Johnsbury</div>
+            <div><b>Free shipping</b>Over {formatCents(site.freeShippingOverCents)}</div>
+          </div>
           <dl class="specs">
             <dt>Material</dt><dd>{p.material}</dd>
             <dt>Size</dt><dd>{p.size}</dd>
@@ -81,8 +86,8 @@ const schema = [
   {related.length > 0 && (
     <section class="section" style="padding-top:0">
       <div class="wrap">
-        <h2>You might also like</h2>
-        <div class="grid">{related.map((r) => <ProductCard product={r} />)}</div>
+        <h2 data-reveal>You might also like</h2>
+        <div class="grid">{related.map((r, i) => <ProductCard product={r} delay={i * 70} />)}</div>
       </div>
     </section>
   )}

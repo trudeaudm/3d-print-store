@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProductCard from '../../components/ProductCard.astro';
+import ShopGrid from '../../components/ShopGrid.astro';
 import { productsIn } from '../../data/products.ts';
 import { collections, type Collection } from '../../data/collections.ts';
 
@@ -8,18 +8,18 @@ export function getStaticPaths() {
   return collections.map((c) => ({ params: { collection: c.slug }, props: { collection: c } }));
 }
 const { collection } = Astro.props as { collection: Collection };
-const items = productsIn(collection.slug);
+const items = productsIn(collection.slug).sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 ---
-<Base title={collection.seo} description={`${collection.blurb} Printed in St. Johnsbury, Vermont, with local pickup or shipping.`}>
-  <section class="section">
+<Base title={collection.seo} description={`${collection.blurb} Printed in St. Johnsbury, Vermont, with local pickup or shipping.`} image={collection.image}>
+  <section class="page-hero colored" style={`--c:${collection.color}`}>
     <div class="wrap">
-      <h1>{collection.name}</h1>
-      <p class="lead">{collection.blurb}</p>
-      <ul class="chips">
-        <li><a href="/shop/">All</a></li>
-        {collections.map((c) => <li><a href={`/shop/${c.slug}/`} aria-current={c.slug === collection.slug ? 'page' : undefined}>{c.name}</a></li>)}
-      </ul>
-      <div class="grid">{items.map((p) => <ProductCard product={p} />)}</div>
+      <p class="crumbs"><a href="/shop/">Shop</a> / {collection.name}</p>
+      <h1 data-reveal>{collection.name}</h1>
+      <p class="lead" data-reveal style="--d:80ms">{collection.blurb}</p>
     </div>
+    <img class="art" src={collection.image} alt="" width="300" height="300" />
+  </section>
+  <section class="section" style="padding-top:40px">
+    <div class="wrap"><ShopGrid items={items} current={collection.slug} /></div>
   </section>
 </Base>

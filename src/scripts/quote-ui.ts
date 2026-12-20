@@ -62,7 +62,13 @@ function update() {
   const qty = Math.max(1, Math.min(pricing.maxQuantity, Math.floor(Number(qtyInput.value) || 1)));
   const q = priceQuote(current.stats, { material: selected('material'), strength: selected('strength'), quantity: qty });
   const { x, y, z } = current.stats.sizeMm;
-  $('[data-total]').textContent = formatCents(q.totalCents);
+  const totalEl = $('[data-total]');
+  if (totalEl.textContent !== formatCents(q.totalCents)) {
+    totalEl.textContent = formatCents(q.totalCents);
+    totalEl.classList.remove('tick');
+    void totalEl.offsetWidth; // restart the animation
+    totalEl.classList.add('tick');
+  }
   const parts = [`${qty} x ${formatCents(q.unitCents)}`];
   if (q.discount) parts.push(`${Math.round(q.discount * 100)}% quantity discount`);
   parts.push(`${formatCents(pricing.setupCents)} setup`);
