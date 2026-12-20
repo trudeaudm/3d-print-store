@@ -2,7 +2,7 @@
 // and the structured data search engines read. Replace the placeholders
 // once the business name and domain are chosen.
 export const site = {
-  name: 'Kingdom Layer Works', // working name, not final
+  name: 'Printsmith',
   tagline: 'Custom 3D prints and fun printed goods from Vermont',
   url: 'https://example.com', // the store's domain once registered
   email: 'orders@example.com',

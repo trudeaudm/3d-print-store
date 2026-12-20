@@ -1,4 +1,4 @@
-# 3D print store
+# Printsmith web store
 
 The web store for a 3D printing business in St. Johnsbury, Vermont: stocked
 printed products, a cart, and custom orders with an instant price from an
@@ -41,7 +41,7 @@ For local Stripe testing, put `STRIPE_SECRET_KEY=sk_test_...` in `.dev.vars`
 
 ## Deploy to Cloudflare Pages
 
-1. Create an R2 bucket named `print-store-uploads`.
+1. Create an R2 bucket named `printsmith-uploads`.
 2. In Cloudflare Pages, connect this repository. Build command `npm run build`,
    output directory `dist`.
 3. Bind the bucket as `UPLOADS` (Settings > Functions > R2 bindings).

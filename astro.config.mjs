@@ -8,4 +8,5 @@ export default defineConfig({
   site: site.url,
   output: 'static',
   integrations: [sitemap()],
+  build: { assets: 'assets' },
 });

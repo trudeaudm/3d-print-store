@@ -87,7 +87,7 @@ export async function notify(env: Env, subject: string, text: string) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: `Store <${env.SHOP_EMAIL}>`, to: [env.SHOP_EMAIL], subject, text }),
+    body: JSON.stringify({ from: `Printsmith <${env.SHOP_EMAIL}>`, to: [env.SHOP_EMAIL], subject, text }),
   });
   if (!res.ok) console.error('Email failed', res.status, await res.text());
 }
